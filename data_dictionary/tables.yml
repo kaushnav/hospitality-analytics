@@ -1,0 +1,57 @@
+# Table and column definitions for the modelled layer.
+# checks/dictionary_coverage.py fails the pipeline if a column in a mart is not documented here.
+
+tables:
+  dim_venues:
+    grain: One row per venue.
+    columns:
+      venue_id: Unique venue identifier.
+      venue_type: coffee_shop, cafe, restaurant or bar.
+      country: ISO country code of the venue.
+      city: City of the venue.
+      seats: Number of seats.
+      plan: Subscription plan (starter or pro).
+      onboarded_at: Date the venue started using the platform.
+      qr_ordering_enabled_at: Date the QR table ordering feature flag was switched on. Null if never enabled.
+      is_qr_rollout_group: True if the venue was selected for the QR ordering rollout.
+
+  fct_orders:
+    grain: One row per order (all statuses).
+    columns:
+      order_id: Unique order identifier.
+      venue_id: Venue that took the order.
+      business_date: Date the order was opened, in venue local time.
+      opened_at: Timestamp the order was opened.
+      channel: How the order was placed (counter, table or qr).
+      covers: Number of guests on the order.
+      status: completed, voided or refunded.
+      is_closed: False if the order was never closed (for example a device went offline).
+      has_invalid_lines: True if the raw order had lines with zero or negative quantity, which were dropped. Net sales for these orders may not match payments.
+      is_qr_rollout_group: True if the venue is in the QR rollout group.
+      is_qr_live: True if QR ordering was live at the venue on the order date.
+      items: Number of items on the order, excluding invalid negative lines.
+      net_sales_cents: Line value after discounts for completed orders; 0 otherwise. Excludes tips.
+      food_cost_cents: Cost price of items for completed orders; 0 otherwise.
+      tip_cents: Tips on captured payments.
+      captured_cents: Amount captured by payments, excluding tips.
+      payment_attempts: Number of payment attempts, failed and captured.
+      payment_failures: Number of failed payment attempts.
+      payment_method: card, cash or qr_pay.
+
+  fct_venue_day:
+    grain: One row per venue per business date.
+    columns:
+      venue_id: Venue identifier.
+      business_date: Business date.
+      is_qr_rollout_group: True if the venue is in the QR rollout group.
+      is_qr_live: True if QR ordering was live that day.
+      completed_orders: Orders with status completed.
+      voided_orders: Orders with status voided.
+      all_orders: All orders opened.
+      qr_orders: Completed orders placed through QR.
+      net_sales_cents: Sum of net sales.
+      food_cost_cents: Sum of food cost.
+      tip_cents: Sum of tips.
+      covers: Guests on completed orders.
+      payment_attempts: Payment attempts.
+      payment_failures: Failed payment attempts.

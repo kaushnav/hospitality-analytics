@@ -1,0 +1,25 @@
+# Release check spec, written BEFORE looking at results.
+# Every metric must exist in data_dictionary/metrics.yml.
+release: QR table ordering
+description: Guests scan a QR code at the table to order and pay from their phone.
+group_column: is_qr_rollout_group      # true = feature enabled, false = holdout
+launch_date: 2025-04-01
+pre_period:  [2025-01-01, 2025-03-31]
+post_period: [2025-04-01, 2025-06-30]
+
+success_metrics:                       # what the feature should improve
+  - metric: average_order_value
+    direction: increase
+  - metric: tip_rate
+    direction: increase
+
+guardrails:                            # what must not get worse beyond tolerance (relative %)
+  - metric: payment_failure_rate
+    direction: decrease_is_good
+    tolerance_pct: 10
+  - metric: void_rate
+    direction: decrease_is_good
+    tolerance_pct: 10
+  - metric: orders_per_venue_day
+    direction: increase_is_good
+    tolerance_pct: 3

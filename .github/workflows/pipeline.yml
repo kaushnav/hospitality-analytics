@@ -1,0 +1,14 @@
+# Runs the full pipeline on every push: builds the models, runs data-quality checks
+# (fails the build on any `error` check) and re-runs the release checks.
+name: pipeline
+on: [push, pull_request]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python pipeline.py
