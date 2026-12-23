@@ -28,6 +28,13 @@ On 1 April 2025, QR table ordering was switched on for a random half of the venu
 
 ![Payment failure rate](reports/figures/qr_table_ordering_payment_failure_rate.png)
 
+## Product analytics on BigQuery
+
+The [`bigquery/`](bigquery/) folder adds a product-analytics layer in **BigQuery SQL** on synthetic platform data:
+an onboarding funnel, weekly active venues, cohort retention and feature adoption. Headline (synthetic): venues
+that adopt QR ordering are still active at week 26 at **48% vs 32%**, and a payments onboarding fix lifted the
+payments step from **60% to 69%** of sign-ups. See [bigquery/README.md](bigquery/README.md).
+
 ## How it fits together
 
 ```
